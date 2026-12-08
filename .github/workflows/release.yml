@@ -21,6 +21,8 @@ jobs:
     name: CI
     permissions:
       contents: read
+      # ci.yml's prune job asks for this; it runs only on pushes to main.
+      actions: write
     uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository]
 
   verify:

@@ -87,3 +87,9 @@ repos:
     rev: v1.7.12
     hooks:
       - id: actionlint
+
+  # Route every Rust cache through the shared actions so cache policy stays in sync
+  - repo: https://github.com/JacksonFergusonDev/ci-cd-release-infrastructure
+    rev: a9135f4e0de3a5b141476963502d6a21c4b08f20
+    hooks:
+      - id: check-rust-cache

@@ -1,9 +1,7 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": [
-        "config:best-practices",
-        ":semanticCommits",
-        ":prHourlyLimit2"
+        "github>JacksonFergusonDev/ci-cd-release-infrastructure:rust"
     ],
     "ignorePaths": [
         "docs/**",
@@ -11,32 +9,7 @@
         "src/**",
         "tests/**"
     ],
-    "schedule": [
-        "before 4am on monday"
-    ],
-    "internalChecksFilter": "strict",
-    "rebaseWhen": "conflicted",
-    "labels": [
-        "dependencies",
-        "chore"
-    ],
-    "vulnerabilityAlerts": {
-        "schedule": [
-            "at any time"
-        ]
-    },
     "packageRules": [
-        {
-            "description": "Require a package to be 2 weeks old before updating, but exclude vulnerability remediation from this wait.",
-            "matchUpdateTypes": [
-                "major",
-                "minor",
-                "patch",
-                "pin",
-                "digest"
-            ],
-            "minimumReleaseAge": "2 weeks"
-        },
         {
             "description": "Group Rust dev-dependencies into one PR and automerge them.",
             "matchManagers": [
@@ -49,11 +22,10 @@
             "automerge": true
         },
         {
-            "description": "Group GitHub Actions updates and automerge them.",
+            "description": "Automerge GitHub Actions updates.",
             "matchManagers": [
                 "github-actions"
             ],
-            "groupName": "github-actions",
             "automerge": true
         }
     ]
