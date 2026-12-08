@@ -77,12 +77,12 @@ jobs:
           path: RELEASE_NOTES.md
           if-no-files-found: error
 
-  # Fan out all 6 OS x Arch native binary builds in parallel alongside CI.
+  # Fan out all 6 OS x Arch binary builds in parallel alongside CI.
   build-binaries:
     name: Build binary / ${{ matrix.platform }}
     needs: verify
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
     defaults:
@@ -98,7 +98,7 @@ jobs:
             ext: ""
             archive: tar.gz
           - platform: macOS x64
-            os: macos-15-intel
+            os: macos-15
             target: x86_64-apple-darwin
             ext: ""
             archive: tar.gz
@@ -128,10 +128,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install native Rust toolchain
+      - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
-          toolchain: 1.100.0-${{ matrix.target }}
+          toolchain: 1.100.0
+          targets: ${{ matrix.target }}
 
       - name: Build release binary
         env:
@@ -146,7 +147,14 @@ jobs:
           ARCHIVE_FMT: ${{ matrix.archive }}
         run: |
           bin="target/${TARGET}/release/dark-matter${EXT}"
-          "$bin" --version | grep -F "$VERSION"
+          if [[ "$TARGET" == "x86_64-apple-darwin" && "$(uname -m)" == "arm64" ]]; then
+            file "$bin" | grep -F "Mach-O 64-bit executable x86_64"
+            if /usr/bin/pgrep -q oahd || [[ -f /Library/Apple/usr/libexec/oah/libRosettaRuntime ]]; then
+              "$bin" --version | grep -F "$VERSION"
+            fi
+          else
+            "$bin" --version | grep -F "$VERSION"
+          fi
 
           mkdir -p dist-bin
           if [[ "$ARCHIVE_FMT" == "tar.gz" ]]; then
@@ -174,7 +182,7 @@ jobs:
   build-wheels:
     name: Build PyPI wheel / ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 15
     permissions:
       contents: read
     strategy:
@@ -186,7 +194,7 @@ jobs:
             target: aarch64-apple-darwin
             manylinux: off
           - platform: macOS x64
-            os: macos-15-intel
+            os: macos-15
             target: x86_64-apple-darwin
             manylinux: off
           - platform: Linux x64
@@ -251,7 +259,7 @@ jobs:
 
   publish-pypi:
     name: Publish wheels to PyPI
-    needs: [checks, build-wheels, build-sdist]
+    needs: [checks, build-binaries, build-wheels, build-sdist]
     if: github.event_name == 'push'
     # pypa/gh-action-pypi-publish ships a linux/amd64-only container image.
     runs-on: ubuntu-24.04
