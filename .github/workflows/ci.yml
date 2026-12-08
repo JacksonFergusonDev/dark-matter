@@ -51,7 +51,7 @@ jobs:
         run: cargo clippy --locked --all-targets -- -D warnings
 
       - name: Lint Markdown
-        uses: rvben/rumdl@1e0f1d13c87418c31e0d59dacddd98f27a02efcc # v0.3.2
+        uses: rvben/rumdl@8c360f36fec04dc001084f05b52d739b6ff66764 # v0.3.6
         with:
           version: "0.3.2"
           report-type: annotations
@@ -63,7 +63,7 @@ jobs:
           pyflakes: false
 
       - name: Audit workflow security
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: "1.32.0"
           inputs: .github/
