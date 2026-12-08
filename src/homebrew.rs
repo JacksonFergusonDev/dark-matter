@@ -1417,11 +1417,22 @@ fn is_non_runtime_tag(tag: &str) -> bool {
     NON_RUNTIME_DEPENDENCY_TAGS.contains(&tag)
 }
 
+fn is_requirement_symbol(name: &str) -> bool {
+    name.starts_with(':')
+}
+
 fn push_runtime_dependency(deps: &mut Vec<String>, entry: InternalDepEntry) {
     match entry {
-        InternalDepEntry::Name(name) => deps.push(name),
+        InternalDepEntry::Name(name) => {
+            if !is_requirement_symbol(&name) {
+                deps.push(name);
+            }
+        }
         InternalDepEntry::Tagged(map) => {
             for (name, tags) in map {
+                if is_requirement_symbol(&name) {
+                    continue;
+                }
                 let excluded = match tags {
                     DepTagSpec::Single(tag) => is_non_runtime_tag(&tag),
                     DepTagSpec::Multiple(list) => list.iter().any(|tag| is_non_runtime_tag(tag)),
@@ -2872,6 +2883,23 @@ mod tests {
         )
         .expect("parse dep entries");
         assert_eq!(runtime_dependencies(entries), vec!["a", "d"]);
+    }
+
+    #[test]
+    fn test_runtime_dependencies_excludes_requirement_symbols() {
+        let entries: Vec<InternalDepEntry> = sonic_rs::from_str(
+            r#"[
+                "freetype",
+                ":macos",
+                {":macos": [":sequoia"]},
+                {":arch": [":arm64"]},
+                {":xcode": ["10.0", ":build"]},
+                {"swift": ":build", ":since": ":ventura"},
+                {"cups": ":no_linkage", ":since": ":sonoma"}
+            ]"#,
+        )
+        .expect("parse dep entries");
+        assert_eq!(runtime_dependencies(entries), vec!["freetype", "cups"]);
     }
 
     #[test]
