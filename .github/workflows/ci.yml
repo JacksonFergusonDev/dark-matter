@@ -38,7 +38,7 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache Cargo dependencies
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@d266501c99dcb06b2e09428ac1850eeeb0693ace # ci/shared-rust-cache
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@9b0a348bf70b72a7445b3489f3bcda21029ac2d3 # ci/shared-rust-cache
         with:
           key: checks-aarch64-unknown-linux-gnu
 
@@ -92,7 +92,7 @@ jobs:
           tool: cargo-llvm-cov
 
       - name: Cache Cargo dependencies
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@d266501c99dcb06b2e09428ac1850eeeb0693ace # ci/shared-rust-cache
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@9b0a348bf70b72a7445b3489f3bcda21029ac2d3 # ci/shared-rust-cache
         with:
           key: coverage-aarch64-unknown-linux-gnu
 
@@ -148,7 +148,7 @@ jobs:
           test "$(rustc -vV | awk '/^host: / {print $2}' | tr -d '\r')" = "$EXPECTED_TARGET"
 
       - name: Cache Cargo dependencies
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@d266501c99dcb06b2e09428ac1850eeeb0693ace # ci/shared-rust-cache
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@9b0a348bf70b72a7445b3489f3bcda21029ac2d3 # ci/shared-rust-cache
         with:
           key: test-${{ matrix.target }}
 
@@ -174,7 +174,7 @@ jobs:
           toolchain: 1.100.0-aarch64-apple-darwin
 
       - name: Cache Cargo dependencies
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@d266501c99dcb06b2e09428ac1850eeeb0693ace # ci/shared-rust-cache
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@9b0a348bf70b72a7445b3489f3bcda21029ac2d3 # ci/shared-rust-cache
         with:
           key: smoke-aarch64-apple-darwin
 
@@ -216,4 +216,4 @@ jobs:
     needs: [checks, coverage, test, smoke]
     permissions:
       actions: write
-    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/prune-rust-caches.yml@d266501c99dcb06b2e09428ac1850eeeb0693ace # ci/shared-rust-cache
+    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/prune-rust-caches.yml@9b0a348bf70b72a7445b3489f3bcda21029ac2d3 # ci/shared-rust-cache

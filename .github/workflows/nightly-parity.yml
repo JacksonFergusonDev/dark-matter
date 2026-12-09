@@ -41,7 +41,7 @@ jobs:
           toolchain: 1.100.0
 
       - name: Cache Cargo dependencies
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@d266501c99dcb06b2e09428ac1850eeeb0693ace # ci/shared-rust-cache
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@9b0a348bf70b72a7445b3489f3bcda21029ac2d3 # ci/shared-rust-cache
         with:
           key: parity-${{ matrix.os }}
 

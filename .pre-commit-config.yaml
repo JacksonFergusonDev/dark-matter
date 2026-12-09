@@ -90,6 +90,6 @@ repos:
 
   # Route every Rust cache through the shared actions so cache policy stays in sync
   - repo: https://github.com/JacksonFergusonDev/ci-cd-release-infrastructure
-    rev: d266501c99dcb06b2e09428ac1850eeeb0693ace
+    rev: 9b0a348bf70b72a7445b3489f3bcda21029ac2d3
     hooks:
       - id: check-rust-cache
