@@ -286,7 +286,7 @@ jobs:
           subject-path: "dist/*"
 
       - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
   github-release:
     name: Create GitHub Release
@@ -335,7 +335,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && (github.event_name != 'push' || needs.github-release.result == 'success') }}
     permissions:
       contents: read
-    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/update-homebrew-binary.yml@bc4cf5030fcf4f848c703a097990b2173642dd97 # v1.1.0
+    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/update-homebrew-binary.yml@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
     with:
       tag: v${{ needs.verify.outputs.version }}
       formula_path: Formula/dark-matter.rb
