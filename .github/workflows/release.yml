@@ -181,6 +181,7 @@ jobs:
   # Fan out all 6 OS x Arch PyPI wheels in parallel via maturin.
   build-wheels:
     name: Build PyPI wheel / ${{ matrix.platform }}
+    needs: verify
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     permissions:
@@ -235,6 +236,7 @@ jobs:
 
   build-sdist:
     name: Build PyPI sdist
+    needs: verify
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
     permissions:
@@ -257,38 +259,11 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
-  publish-pypi:
-    name: Publish wheels to PyPI
-    needs: [checks, build-binaries, build-wheels, build-sdist]
-    if: github.event_name == 'push'
-    # pypa/gh-action-pypi-publish ships a linux/amd64-only container image.
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    environment: release
-    permissions:
-      contents: read
-      id-token: write
-      attestations: write
-
-    steps:
-      - name: Download wheels and sdist
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: wheels-*
-          path: dist
-          merge-multiple: true
-
-      - name: Attest PyPI distributions
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-path: "dist/*"
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
-
-  github-release:
-    name: Create GitHub Release
-    needs: [verify, checks, build-binaries, publish-pypi]
+  # Create a draft GitHub Release with attested binary archives before touching
+  # PyPI (which is irreversible), then publish the draft once PyPI succeeds.
+  github-release-draft:
+    name: Create draft GitHub Release
+    needs: [verify, checks, build-binaries, build-wheels, build-sdist]
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15
@@ -318,12 +293,58 @@ jobs:
             release-assets/*.tar.gz
             release-assets/*.zip
 
-      - name: Create release
+      - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release-assets/* --verify-tag --title "$TAG" --notes-file RELEASE_NOTES.md
+        run: gh release create "$TAG" release-assets/* --draft --verify-tag --title "$TAG" --notes-file RELEASE_NOTES.md
+
+  publish-pypi:
+    name: Publish wheels to PyPI
+    needs: [github-release-draft]
+    if: github.event_name == 'push'
+    # pypa/gh-action-pypi-publish ships a linux/amd64-only container image.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Download wheels and sdist
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: wheels-*
+          path: dist
+          merge-multiple: true
+
+      - name: Attest PyPI distributions
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*"
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+
+  github-release:
+    name: Publish GitHub Release
+    needs: [github-release-draft, publish-pypi]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Publish draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release edit "$TAG" --draft=false
 
   # Delegates formula rendering and tap push to ci-cd-release-infrastructure.
   # On a workflow_dispatch dry run it uploads dry-run-formula without pushing.
