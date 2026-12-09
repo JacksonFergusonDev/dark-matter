@@ -7,7 +7,6 @@ readme = "README.md"
 license = "MIT"
 authors = ["Jackson Ferguson <jackson.ferguson0@gmail.com>"]
 repository = "https://github.com/jacksonfergusondev/dark-matter"
-homepage = "https://github.com/jacksonfergusondev/dark-matter"
 keywords = ["homebrew", "cli", "disk-usage", "dependency-graph", "storage"]
 categories = ["command-line-utilities"]
 
