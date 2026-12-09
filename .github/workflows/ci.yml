@@ -38,12 +38,9 @@ jobs:
           components: rustfmt, clippy
 
       - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
         with:
           key: checks-aarch64-unknown-linux-gnu
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          cache-on-failure: true
-          cache-all-crates: true
 
       - name: Check Rust formatting
         run: cargo fmt --all -- --check
@@ -95,12 +92,9 @@ jobs:
           tool: cargo-llvm-cov
 
       - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
         with:
           key: coverage-aarch64-unknown-linux-gnu
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          cache-on-failure: true
-          cache-all-crates: true
 
       - name: Run tests with coverage floor
         run: cargo llvm-cov --locked --all-targets --fail-under-lines 85
@@ -154,12 +148,9 @@ jobs:
           test "$(rustc -vV | awk '/^host: / {print $2}' | tr -d '\r')" = "$EXPECTED_TARGET"
 
       - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
         with:
           key: test-${{ matrix.target }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          cache-on-failure: true
-          cache-all-crates: true
 
       - name: Run unit and integration tests
         run: cargo test --locked --all-targets --no-fail-fast
@@ -183,12 +174,9 @@ jobs:
           toolchain: 1.100.0-aarch64-apple-darwin
 
       - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
         with:
           key: smoke-aarch64-apple-darwin
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          cache-on-failure: true
-          cache-all-crates: true
 
       - name: Build release binary
         run: cargo build --locked --release
@@ -218,3 +206,14 @@ jobs:
         run: |
           ./target/release/dark-matter inspect watch --source catalog
           ./target/release/dark-matter explain watch --source catalog
+
+  # Keep only the newest Rust cache per job and target on main, so superseded
+  # caches don't push the repository past GitHub's 10 GB limit and evict the
+  # ones pull requests restore from.
+  prune-rust-caches:
+    name: Prune superseded Rust caches
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: [checks, coverage, test, smoke]
+    permissions:
+      actions: write
+    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/prune-rust-caches.yml@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0

@@ -41,12 +41,9 @@ jobs:
           toolchain: 1.100.0
 
       - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
         with:
           key: parity-${{ matrix.os }}
-          save-if: ${{ github.ref == 'refs/heads/main' }}
-          cache-on-failure: true
-          cache-all-crates: true
 
       - name: Ensure Homebrew is on PATH (Linux)
         if: runner.os == 'Linux'

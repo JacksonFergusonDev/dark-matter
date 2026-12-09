@@ -87,3 +87,10 @@ repos:
     rev: v1.7.12
     hooks:
       - id: actionlint
+
+  # Route Rust caches through the shared actions and pin actions to versions
+  - repo: https://github.com/JacksonFergusonDev/ci-cd-release-infrastructure
+    rev: v1.2.0
+    hooks:
+      - id: check-rust-cache
+      - id: check-version-pins
