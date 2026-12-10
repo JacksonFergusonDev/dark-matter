@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
           toolchain: 1.100.0
           components: rustfmt, clippy
@@ -81,7 +81,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
           toolchain: 1.100.0
           components: llvm-tools-preview
@@ -136,7 +136,7 @@ jobs:
           persist-credentials: false
 
       - name: Install native Rust toolchain
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
           toolchain: 1.100.0-${{ matrix.target }}
 
@@ -169,7 +169,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
           toolchain: 1.100.0-aarch64-apple-darwin
 
