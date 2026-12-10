@@ -36,7 +36,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@106bf410d1b81ee19abe839a23e95199cdfd62e0 # pin: allow
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@106bf41fd1b81ee19abe839a23e95199cdfd62e0 # pin: allow
         with:
           toolchain: 1.100.0
 
