@@ -55,7 +55,7 @@ jobs:
     name: Check the tag and notes
     permissions:
       contents: read
-    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/verify-release.yml@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/verify-release.yml@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
     with:
       dry_run: ${{ github.event_name != 'push' }}
       package_json: ""
@@ -79,7 +79,7 @@ jobs:
           persist-credentials: false
 
       - name: Build and package the binary
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-rust-binary@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-rust-binary@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
         with:
           target: ${{ matrix.target }}
           toolchain: 1.100.0
@@ -102,7 +102,7 @@ jobs:
           persist-credentials: false
 
       - name: Build the wheel
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-python-dist@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-python-dist@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
         with:
           target: ${{ matrix.target }}
           toolchain: 1.100.0
@@ -120,7 +120,7 @@ jobs:
           persist-credentials: false
 
       - name: Build the sdist
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-python-dist@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-python-dist@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
         with:
           target: sdist
 
@@ -149,7 +149,7 @@ jobs:
           merge-multiple: true
 
       - name: Create the draft release
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/create-draft-release@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/create-draft-release@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
         with:
           tag: v${{ needs.verify.outputs.version }}
           working-directory: release
@@ -199,7 +199,7 @@ jobs:
       contents: write
     steps:
       - name: Publish the draft release
-        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/publish-draft-release@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+        uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/publish-draft-release@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
         with:
           tag: v${{ needs.verify.outputs.version }}
           prerelease: ${{ needs.verify.outputs.prerelease }}
@@ -213,7 +213,7 @@ jobs:
     if: ${{ !failure() && !cancelled() && needs.verify.outputs.prerelease == 'false' && (github.event_name != 'push' || needs.github-release.result == 'success') }}
     permissions:
       contents: read
-    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/update-homebrew-binary.yml@61676beefb2e9e32d5e2c062e278b96739136a27 # pin: allow
+    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/update-homebrew-binary.yml@3452a9c0d1f642ef753203629edb2931f7ba0f92 # v1.3.0
     with:
       tag: v${{ needs.verify.outputs.version }}
       formula_path: Formula/dark-matter.rb
