@@ -5,11 +5,16 @@
 # The draft comes first because a PyPI upload can't be undone: if anything fails
 # before it, nothing public has changed and a rerun picks up the draft.
 #
-# Run it by hand (Actions > Release > Run workflow), or open a pull request that
-# changes the files listed under `pull_request`, for a dry run: it builds
+# Run it by hand (Actions > Release > Run workflow, or `gh workflow run
+# release.yml --ref BRANCH`) for a dry run: it builds
 # everything, checks every release file is there and renders the Homebrew
 # formula, but creates no release, uploads nothing to PyPI and pushes nothing to
 # the tap. Its notes are git-cliff's unreleased commits.
+#
+# Pull requests don't start a dry run: one holds most of the account's macOS
+# and Windows runners for a long time, and a real release publishes nothing
+# until every build has passed. Run one by hand before merging a change to
+# how releases are built.
 #
 # The build, packaging and draft-release steps come from
 # ci-cd-release-infrastructure, which the other Rust repositories share.
@@ -20,19 +25,14 @@ on:
     tags:
       - "v*.*.*"
   workflow_dispatch:
-  # Pull requests that change how a release is built get a dry run too.
-  pull_request:
-    paths:
-      - ".github/workflows/release.yml"
-      - "pyproject.toml"
-      - "cliff.toml"
 
 permissions: {}
 
-# A newer push to a pull request replaces its dry run; releases never cancel.
+# Runs for the same tag or branch queue; neither a release nor a dry run is
+# cancelled part way.
 concurrency:
-  group: release-${{ github.event.pull_request.number || github.ref_name }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 defaults:
   run:
