@@ -34,7 +34,7 @@ jobs:
       - name: Install Rust toolchain
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           components: rustfmt, clippy
 
       - name: Cache Cargo dependencies
@@ -83,7 +83,7 @@ jobs:
       - name: Install Rust toolchain
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           components: llvm-tools-preview
 
       - name: Install cargo-llvm-cov
@@ -138,7 +138,7 @@ jobs:
       - name: Install native Rust toolchain
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
-          toolchain: 1.100.0-${{ matrix.target }}
+          toolchain: 1.100.1-${{ matrix.target }}
 
       - name: Confirm native Rust architecture
         env:
@@ -171,7 +171,7 @@ jobs:
       - name: Install Rust toolchain
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@89b1e7cd4ed1c21cab5ac4a7055456c0b1723b0a # v1.4.0
         with:
-          toolchain: 1.100.0-aarch64-apple-darwin
+          toolchain: 1.100.1-aarch64-apple-darwin
 
       - name: Cache Cargo dependencies
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@5cb2363ab95a512e8d43cc5cb7925a58451cd63a # v1.2.0
