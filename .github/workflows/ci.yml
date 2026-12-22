@@ -157,7 +157,7 @@ jobs:
 
   smoke:
     name: Smoke test against Homebrew
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     env:
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
