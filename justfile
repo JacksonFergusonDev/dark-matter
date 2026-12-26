@@ -64,10 +64,11 @@ changelog:
 bump part:
     uv run --refresh https://raw.githubusercontent.com/JacksonFergusonDev/ci-cd-release-infrastructure/refs/heads/main/scripts/release.py {{ part }}
 
+# --all-files keeps prek from stashing unstaged edits while the hook runs.
 # Copy compiled third-party crates into an empty target/ (after `cargo clean`), and prune old builds
 [private]
 build-cache:
-    prek run --hook-stage pre-push worktree-target
+    prek run --all-files --hook-stage pre-push worktree-target
 
 # Remove build artifacts and temporary files
 clean:

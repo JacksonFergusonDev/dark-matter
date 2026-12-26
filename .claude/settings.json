@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "prek run --hook-stage pre-push worktree-target"
+            "command": "prek run --all-files --hook-stage pre-push worktree-target"
           }
         ]
       }
