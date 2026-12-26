@@ -1,0 +1,33 @@
+name: Cache health
+
+# GitHub evicts caches without saying so once the repository passes 10 GB. This
+# fails when an expected cache is gone or usage is close to the limit, and the
+# failed run's notification is the alert. For a missing cache it also starts the
+# workflow that saves it again.
+on:
+  schedule:
+    # GitHub sends a scheduled run's notifications to whoever last changed this.
+    - cron: "23 14 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    name: Check Actions caches
+    permissions:
+      actions: write
+    uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/workflows/cache-health.yml@f343ede6fbd788dc56732d08c01428561d82d012 # v1.6.0
+    with:
+      targets: >-
+        [
+          {"name": "Lint & Clippy", "prefix": "v0-rust-checks-aarch64-unknown-linux-gnu-checks-Linux-arm64-", "workflow": "ci.yml", "job": "Lint, Format & Security"},
+          {"name": "Coverage", "prefix": "v0-rust-coverage-aarch64-unknown-linux-gnu-coverage-Linux-arm64-", "workflow": "ci.yml", "job": "Coverage"},
+          {"name": "macOS arm64", "prefix": "v0-rust-test-aarch64-apple-darwin-test-Darwin-arm64-", "workflow": "ci.yml", "job": "Test / macOS arm64"},
+          {"name": "macOS x64", "prefix": "v0-rust-test-x86_64-apple-darwin-test-Darwin-x64-", "workflow": "ci.yml", "job": "Test / macOS x64"},
+          {"name": "Linux x64", "prefix": "v0-rust-test-x86_64-unknown-linux-gnu-test-Linux-x64-", "workflow": "ci.yml", "job": "Test / Linux x64"},
+          {"name": "Linux arm64", "prefix": "v0-rust-test-aarch64-unknown-linux-gnu-test-Linux-arm64-", "workflow": "ci.yml", "job": "Test / Linux arm64"},
+          {"name": "Windows x64", "prefix": "v0-rust-test-x86_64-pc-windows-msvc-test-Windows_NT-x64-", "workflow": "ci.yml", "job": "Test / Windows x64"},
+          {"name": "Windows arm64", "prefix": "v0-rust-test-aarch64-pc-windows-msvc-test-Windows_NT-arm64-", "workflow": "ci.yml", "job": "Test / Windows arm64"},
+          {"name": "Smoke", "prefix": "v0-rust-smoke-aarch64-apple-darwin-smoke-Darwin-arm64-", "workflow": "ci.yml", "job": "Smoke test against Homebrew"}
+        ]

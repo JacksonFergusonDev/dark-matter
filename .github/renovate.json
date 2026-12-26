@@ -3,6 +3,9 @@
     "extends": [
         "github>JacksonFergusonDev/ci-cd-release-infrastructure:rust"
     ],
+    "pre-commit": {
+        "enabled": true
+    },
     "ignorePaths": [
         "docs/**",
         "scripts/**",
