@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "prek run --hook-stage pre-push worktree-target"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ default_install_hook_types:
   - pre-commit
   - commit-msg
   - pre-push
+  - post-checkout
 
 default_stages:
   - pre-commit
@@ -33,13 +34,6 @@ repos:
         types: [rust]
         pass_filenames: false
 
-      - id: cargo-clippy
-        name: cargo clippy
-        entry: cargo clippy --all-targets -- -D warnings
-        language: system
-        types: [rust]
-        pass_filenames: false
-
       - id: rumdl-check
         name: rumdl check
         entry: rumdl check --fix
@@ -53,13 +47,6 @@ repos:
         language: system
         types: [markdown]
         require_serial: true
-
-      - id: cargo-test
-        name: cargo test
-        entry: cargo test --all-targets
-        language: system
-        pass_filenames: false
-        stages: [pre-push]
 
   # Check for accidental commits of secrets
   - repo: https://github.com/gitleaks/gitleaks
@@ -88,9 +75,22 @@ repos:
     hooks:
       - id: actionlint
 
-  # Route Rust caches through the shared actions and pin actions to versions
+  # Shared worktree Cargo cache, turn-taking for heavy checks, and workflow
+  # policy checks from ci-cd-release-infrastructure.
   - repo: https://github.com/JacksonFergusonDev/ci-cd-release-infrastructure
-    rev: v1.2.0
+    rev: v1.6.0
     hooks:
+      - id: worktree-target
+      - id: one-at-a-time
+        alias: cargo-clippy
+        name: cargo clippy
+        args: [cargo, clippy, --all-targets, --, -D, warnings]
+        types: [rust]
+      - id: one-at-a-time
+        alias: cargo-test
+        name: cargo test
+        args: [cargo, test, --all-targets]
+        exclude: ^(docs/|\.github/|\.claude/|[^/]+\.md$)
+        stages: [pre-push]
       - id: check-rust-cache
       - id: check-version-pins
