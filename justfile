@@ -62,7 +62,7 @@ changelog:
 
 # Bump project version (part: major, minor, patch), sync lockfile, commit, tag, and atomic push
 bump part:
-    uv run --refresh https://raw.githubusercontent.com/JacksonFergusonDev/ci-cd-release-infrastructure/refs/heads/main/scripts/release.py {{ part }}
+    uv run https://raw.githubusercontent.com/JacksonFergusonDev/ci-cd-release-infrastructure/f343ede6fbd788dc56732d08c01428561d82d012/scripts/release.py {{ part }}
 
 # --all-files keeps prek from stashing unstaged edits while the hook runs.
 # Copy compiled third-party crates into an empty target/ (after `cargo clean`), and prune old builds
