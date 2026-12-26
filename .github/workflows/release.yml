@@ -82,7 +82,7 @@ jobs:
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-rust-binary@f343ede6fbd788dc56732d08c01428561d82d012 # v1.6.0
         with:
           target: ${{ matrix.target }}
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           binary: dark-matter
           version: ${{ needs.verify.outputs.version }}
 
@@ -105,7 +105,7 @@ jobs:
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/build-python-dist@f343ede6fbd788dc56732d08c01428561d82d012 # v1.6.0
         with:
           target: ${{ matrix.target }}
-          toolchain: 1.100.0
+          toolchain: 1.100.1
 
   build-sdist:
     name: Build PyPI sdist

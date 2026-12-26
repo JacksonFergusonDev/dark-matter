@@ -38,7 +38,7 @@ jobs:
       - name: Install Rust toolchain
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-toolchain@f343ede6fbd788dc56732d08c01428561d82d012 # v1.6.0
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
 
       - name: Cache Cargo dependencies
         uses: JacksonFergusonDev/ci-cd-release-infrastructure/.github/actions/rust-cache@f343ede6fbd788dc56732d08c01428561d82d012 # v1.6.0
