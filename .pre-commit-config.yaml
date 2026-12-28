@@ -56,7 +56,7 @@ repos:
 
   # Commit message validation
   - repo: https://github.com/Goldziher/gitfluff
-    rev: v0.8.0
+    rev: v0.11.2
     hooks:
       - id: gitfluff-lint
         args: [--write]
